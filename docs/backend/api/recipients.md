@@ -90,6 +90,7 @@ Returns `201` with the created recipient.
 | `bankCode` | string(1–40) | no | |
 | `bic` | string(8–11) | no | |
 | `bankName` | string(1–200) | no | |
+| `branchName` | string(1–100) | no | The branch, by name. Bangladesh (BDT) requires it |
 | `country` | string(2) | no | ISO country code |
 | `city` | string(1–120) | no | |
 | `addressLine` | string(1–280) | no | |
@@ -105,6 +106,11 @@ recipient can be used in a [batch](batches.md) by its `id`.
 
 A `bank` recipient must have an `account`; a `wallet` recipient must have an
 `address`. Missing the type's primary handle is a `400`.
+
+A `bank` recipient in Bangladesh (`country: "BD"`) must meet Bangladesh's banking
+standard when you save it, the same one a BDT payment is held to (see
+[Corridors](../concepts/corridors.md#bangladesh-bdt)). One that does not is a `400
+beneficiary_invalid` listing every field to fix.
 
 ## PATCH /recipients/:id
 

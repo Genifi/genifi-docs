@@ -45,6 +45,7 @@ Your saved recipients.
 | `recipients[].bankCode` | string or null | yes |  |
 | `recipients[].bic` | string or null | yes |  |
 | `recipients[].bankName` | string or null | yes |  |
+| `recipients[].branchName` | string or null | yes |  |
 | `recipients[].country` | string or null | yes |  |
 | `recipients[].city` | string or null | yes |  |
 | `recipients[].addressLine` | string or null | yes |  |
@@ -65,7 +66,7 @@ Save a recipient.
 
 **Auth:** API key · **Permission:** `recipient.manage` (owner, admin, member) · **Rate limit:** `write`
 
-A `bank` recipient needs an `account`; a `wallet` recipient needs an `address`.
+A `bank` recipient needs an `account`; a `wallet` recipient needs an `address`. A `bank` recipient in a country with a local banking standard (`BD`) must meet it when saved, or the save is a `400 beneficiary_invalid` listing every field to fix.
 
 [Read the guide](../api/recipients.md#post-recipients)
 
@@ -79,6 +80,7 @@ A `bank` recipient needs an `account`; a `wallet` recipient needs an `address`.
 | `bankCode` | string | no | 1–40 chars |  |
 | `bic` | string | no | 8–11 chars |  |
 | `bankName` | string | no | 1–200 chars |  |
+| `branchName` | string | no | 1–100 chars |  |
 | `country` | string | no | exactly 2 chars |  |
 | `city` | string | no | 1–120 chars |  |
 | `addressLine` | string | no | 1–280 chars |  |
@@ -94,7 +96,7 @@ A `bank` recipient needs an `account`; a `wallet` recipient needs an `address`.
 | Status | Meaning | `error` codes |
 |---|---|---|
 | `201` | Created |  |
-| `400` | Invalid request | `validation` |
+| `400` | Invalid request | `beneficiary_invalid`, `validation` |
 | `401` | Missing or invalid credentials | `unauthorized` |
 | `403` | Not allowed | `forbidden` |
 | `429` | Rate limited | `rate_limited` |
@@ -111,6 +113,7 @@ A `bank` recipient needs an `account`; a `wallet` recipient needs an `address`.
 | `bankCode` | string or null | yes |  |
 | `bic` | string or null | yes |  |
 | `bankName` | string or null | yes |  |
+| `branchName` | string or null | yes |  |
 | `country` | string or null | yes |  |
 | `city` | string or null | yes |  |
 | `addressLine` | string or null | yes |  |
@@ -149,6 +152,7 @@ Send only the fields to change. `null` clears a field. `type` cannot change.
 | `bankCode` | string or null | no |  |  |
 | `bic` | string or null | no |  |  |
 | `bankName` | string or null | no |  |  |
+| `branchName` | string or null | no |  |  |
 | `country` | string or null | no |  |  |
 | `city` | string or null | no |  |  |
 | `addressLine` | string or null | no |  |  |
@@ -182,6 +186,7 @@ Send only the fields to change. `null` clears a field. `type` cannot change.
 | `bankCode` | string or null | yes |  |
 | `bic` | string or null | yes |  |
 | `bankName` | string or null | yes |  |
+| `branchName` | string or null | yes |  |
 | `country` | string or null | yes |  |
 | `city` | string or null | yes |  |
 | `addressLine` | string or null | yes |  |
@@ -231,6 +236,7 @@ Delete a saved recipient.
 | `bankCode` | string or null | yes |  |
 | `bic` | string or null | yes |  |
 | `bankName` | string or null | yes |  |
+| `branchName` | string or null | yes |  |
 | `country` | string or null | yes |  |
 | `city` | string or null | yes |  |
 | `addressLine` | string or null | yes |  |

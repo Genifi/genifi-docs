@@ -268,6 +268,7 @@
                               "NOK",
                               "SEK",
                               "AED",
+                              "BDT",
                               "USDT",
                               "POL",
                               "ETH",
@@ -307,6 +308,7 @@
                               "NOK",
                               "SEK",
                               "AED",
+                              "BDT",
                               "USDT",
                               "POL",
                               "ETH",
@@ -882,6 +884,11 @@
                         "minLength": 1,
                         "maxLength": 200
                       },
+                      "branchName": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                      },
                       "country": {
                         "type": "string",
                         "minLength": 2,
@@ -979,7 +986,7 @@
             }
           },
           "400": {
-            "description": "Invalid request: beneficiary_incomplete, validation",
+            "description": "Invalid request: beneficiary_incomplete, beneficiary_invalid, validation",
             "content": {
               "application/json": {
                 "schema": {
@@ -989,6 +996,7 @@
                       "type": "string",
                       "enum": [
                         "beneficiary_incomplete",
+                        "beneficiary_invalid",
                         "validation"
                       ]
                     },
@@ -1008,6 +1016,12 @@
                       "type": "array",
                       "items": {
                         "$ref": "#/components/schemas/ProviderGap"
+                      }
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/BeneficiaryFieldError"
                       }
                     },
                     "issues": {
@@ -1588,6 +1602,11 @@
                               "type": "string",
                               "minLength": 1,
                               "maxLength": 200
+                            },
+                            "branchName": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 100
                             },
                             "country": {
                               "type": "string",
@@ -8291,6 +8310,12 @@
                               "null"
                             ]
                           },
+                          "branchName": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
                           "country": {
                             "type": [
                               "string",
@@ -8366,6 +8391,7 @@
                           "bankCode",
                           "bic",
                           "bankName",
+                          "branchName",
                           "country",
                           "city",
                           "addressLine",
@@ -8507,7 +8533,7 @@
           "Recipients"
         ],
         "summary": "Save a recipient",
-        "description": "A `bank` recipient needs an `account`; a `wallet` recipient needs an `address`.",
+        "description": "A `bank` recipient needs an `account`; a `wallet` recipient needs an `address`. A `bank` recipient in a country with a local banking standard (`BD`) must meet it when saved, or the save is a `400 beneficiary_invalid` listing every field to fix.",
         "security": [
           {
             "bearerAuth": []
@@ -8551,6 +8577,11 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 200
+                  },
+                  "branchName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
                   },
                   "country": {
                     "type": "string",
@@ -8646,6 +8677,12 @@
                         "null"
                       ]
                     },
+                    "branchName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
                     "country": {
                       "type": [
                         "string",
@@ -8721,6 +8758,7 @@
                     "bankCode",
                     "bic",
                     "bankName",
+                    "branchName",
                     "country",
                     "city",
                     "addressLine",
@@ -8739,7 +8777,7 @@
             }
           },
           "400": {
-            "description": "Invalid request: validation",
+            "description": "Invalid request: beneficiary_invalid, validation",
             "content": {
               "application/json": {
                 "schema": {
@@ -8748,11 +8786,18 @@
                     "error": {
                       "type": "string",
                       "enum": [
+                        "beneficiary_invalid",
                         "validation"
                       ]
                     },
                     "message": {
                       "type": "string"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/BeneficiaryFieldError"
+                      }
                     },
                     "issues": {
                       "type": "array",
@@ -8960,6 +9005,18 @@
                       }
                     ]
                   },
+                  "branchName": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "country": {
                     "anyOf": [
                       {
@@ -9113,6 +9170,12 @@
                         "null"
                       ]
                     },
+                    "branchName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
                     "country": {
                       "type": [
                         "string",
@@ -9188,6 +9251,7 @@
                     "bankCode",
                     "bic",
                     "bankName",
+                    "branchName",
                     "country",
                     "city",
                     "addressLine",
@@ -9430,6 +9494,12 @@
                         "null"
                       ]
                     },
+                    "branchName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
                     "country": {
                       "type": [
                         "string",
@@ -9505,6 +9575,7 @@
                     "bankCode",
                     "bic",
                     "bankName",
+                    "branchName",
                     "country",
                     "city",
                     "addressLine",
@@ -13601,11 +13672,27 @@
           "bic",
           "bankCode",
           "bankName",
+          "branchName",
           "city",
           "addressLine",
           "state",
           "postalCode",
           "phone"
+        ]
+      },
+      "BeneficiaryFieldError": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "field",
+          "message"
         ]
       },
       "BeneficiaryView": {
@@ -14637,6 +14724,9 @@
               "callingCode",
               "number"
             ]
+          },
+          "branchName": {
+            "type": "string"
           }
         },
         "required": [
@@ -14996,10 +15086,14 @@
                 "type": "string",
                 "enum": [
                   "allowed",
-                  "refused"
+                  "refused",
+                  "review"
                 ]
               },
               "reason": {
+                "type": "string"
+              },
+              "caseId": {
                 "type": "string"
               },
               "screenedAt": {

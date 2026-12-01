@@ -56,6 +56,19 @@ Requires the `payment.initiate` permission and an approved KYB status.
     }
     ```
 
+=== "400 Beneficiary invalid"
+
+    ```json
+    {
+      "error": "beneficiary_invalid",
+      "message": "…",
+      "corridor": "USDC->BDT@BD",
+      "errors": [
+        { "field": "bankCode", "message": "routing number 090261184 fails its check digit (the 9th digit). Check it against the cheque leaf for a typo" }
+      ]
+    }
+    ```
+
 === "422 Insufficient funds"
 
     ```json
@@ -81,6 +94,10 @@ What to know about the body:
   detail, and some corridors need a postal address (`addressLine`, `city`,
   `state`, `postalCode`) or a `phone`. A missing field is a `400
   beneficiary_incomplete` that names it in `missing`, before anything moves.
+  Where the destination country publishes a banking standard (Bangladesh, BDT),
+  the details must also meet it: a value that breaks it is a `400
+  beneficiary_invalid` listing every field to fix in `errors`. See
+  [Corridors](../concepts/corridors.md#bangladesh-bdt).
   The schema calls `beneficiary` optional, but a payment without one has nowhere to
   pay. Send it.
 - **`originator` is the sender, for the Travel Rule.** Every field is optional:
@@ -124,6 +141,7 @@ automatic retry.
 | Status | `error` | What to do |
 |---|---|---|
 | `400` | `beneficiary_incomplete` | Add the fields named in `missing`, then resend with the same key |
+| `400` | `beneficiary_invalid` | Correct each field in `errors` (a typo in a routing number, a BIC of another bank), then resend with the same key |
 | `403` | `kyb_required` | Your organization is not verified yet. Nothing to retry |
 | `403` | `compliance_hold` | Route to your compliance team. Do not retry |
 | `422` | `insufficient_funds` | Your home wallet holds less than the payment. `available` says how much it holds |

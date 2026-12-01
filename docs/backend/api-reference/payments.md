@@ -98,12 +98,13 @@ Starts a durable payment and answers `202` straight away. Your `idempotencyKey` 
 | `originator.institution` | string | no | 1–200 chars |  |
 | `originator.idNumber` | string | no | 1–80 chars |  |
 | `originator.dateOfBirth` | string | no | matches `^\d{4}-\d{2}-\d{2}$` |  |
-| `beneficiary` | object | no |  | Who is paid, and where. Required fields vary by corridor; a missing one is a `400 beneficiary_incomplete` naming it. |
+| `beneficiary` | object | no |  | Who is paid, and where. Required fields vary by corridor; a missing one is a `400 beneficiary_incomplete` naming it. Where the destination has a local banking standard (BDT: a 9-digit Bangladesh Bank routing number in `bankCode` whose check digit verifies, the same bank's Bangladeshi BIC and name, a `branchName`, a 13 to 17 digit account, a +880 mobile, a division as `state` and a 4-digit post code), a value that breaks it is a `400 beneficiary_invalid` listing every field to fix. |
 | `beneficiary.name` | string | yes | 1–200 chars |  |
 | `beneficiary.account` | string | yes | 1–140 chars |  |
 | `beneficiary.bankCode` | string | no | 1–35 chars |  |
 | `beneficiary.bic` | string | no | 8–11 chars |  |
 | `beneficiary.bankName` | string | no | 1–200 chars |  |
+| `beneficiary.branchName` | string | no | 1–100 chars |  |
 | `beneficiary.country` | string | no | exactly 2 chars |  |
 | `beneficiary.city` | string | no | 1–100 chars |  |
 | `beneficiary.addressLine` | string | no | 1–280 chars |  |
@@ -120,7 +121,7 @@ Starts a durable payment and answers `202` straight away. Your `idempotencyKey` 
 | Status | Meaning | `error` codes |
 |---|---|---|
 | `202` | Accepted: started, not finished |  |
-| `400` | Invalid request | `beneficiary_incomplete`, `validation` |
+| `400` | Invalid request | `beneficiary_incomplete`, `beneficiary_invalid`, `validation` |
 | `401` | Missing or invalid credentials | `unauthorized` |
 | `403` | Not allowed | `compliance_hold`, `corridor_not_enabled`, `forbidden`, `kyb_required`, `mfa_enrollment_required`, `step_up_required` |
 | `422` | Understood, but cannot be done as asked | `ambiguous_home_wallet`, `insufficient_funds`, `no_home_wallet`, `not_home_wallet`, `quote_expired`, `quote_mismatch`, `quote_not_found`, `wallet_chain_unknown` |
