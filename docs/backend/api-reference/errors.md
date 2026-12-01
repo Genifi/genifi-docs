@@ -14,6 +14,7 @@ Some errors can come from any endpoint and are not repeated below: `500 internal
 |---|---|---|
 | `ambiguous_home_wallet` | 422 | [`POST /transactions`](payments.md#post-transactions), [`POST /batches`](batches.md#post-batches), [`POST /treasury/onramp`](deposits.md#post-treasuryonramp), [`POST /treasury/withdrawals`](withdrawals.md#post-treasurywithdrawals) |
 | `beneficiary_incomplete` | 400 | [`POST /transactions`](payments.md#post-transactions) |
+| `beneficiary_invalid` | 400 | [`POST /transactions`](payments.md#post-transactions), [`POST /recipients`](recipients.md#post-recipients) |
 | `compliance_hold` | 403 | [`POST /transactions`](payments.md#post-transactions) |
 | `conflict` | 409 | [`POST /members/invitations`](team.md#post-membersinvitations), [`POST /wallets/:walletId/topup-eurc`](sandbox.md#post-walletswalletidtopup-eurc) |
 | `corridor_not_enabled` | 403 | [`POST /quotes`](payments.md#post-quotes), [`POST /transactions`](payments.md#post-transactions), [`POST /batches`](batches.md#post-batches), [`GET /treasury/onramp/pix/quote`](deposits.md#get-treasuryonramppixquote), [`POST /treasury/onramp/pix`](deposits.md#post-treasuryonramppix) |

@@ -92,8 +92,8 @@ Corridors are enabled per account, each at the price agreed for it. A corridor n
 | `corridors` | object[] | yes |  |
 | `corridors[].key` | string | yes |  |
 | `corridors[].direction` | `"payout"`, `"payin"` | yes |  |
-| `corridors[].from` | `"USDC"`, `"EURC"`, `"USD"`, `"EUR"`, `"GBP"`, `"CZK"`, `"VND"`, `"NGN"`, `"PHP"`, `"INR"`, `"THB"`, `"MYR"`, `"GHS"`, `"NPR"`, `"IDR"`, `"MAD"`, `"BRL"`, `"SGD"`, `"HKD"`, `"KRW"`, `"AUD"`, `"MXN"`, `"TRY"`, `"PKR"`, `"PLN"`, `"CHF"`, `"DKK"`, `"NOK"`, `"SEK"`, `"AED"`, `"USDT"`, `"POL"`, `"ETH"`, `"AVAX"` | yes |  |
-| `corridors[].to` | `"USDC"`, `"EURC"`, `"USD"`, `"EUR"`, `"GBP"`, `"CZK"`, `"VND"`, `"NGN"`, `"PHP"`, `"INR"`, `"THB"`, `"MYR"`, `"GHS"`, `"NPR"`, `"IDR"`, `"MAD"`, `"BRL"`, `"SGD"`, `"HKD"`, `"KRW"`, `"AUD"`, `"MXN"`, `"TRY"`, `"PKR"`, `"PLN"`, `"CHF"`, `"DKK"`, `"NOK"`, `"SEK"`, `"AED"`, `"USDT"`, `"POL"`, `"ETH"`, `"AVAX"` | yes |  |
+| `corridors[].from` | `"USDC"`, `"EURC"`, `"USD"`, `"EUR"`, `"GBP"`, `"CZK"`, `"VND"`, `"NGN"`, `"PHP"`, `"INR"`, `"THB"`, `"MYR"`, `"GHS"`, `"NPR"`, `"IDR"`, `"MAD"`, `"BRL"`, `"SGD"`, `"HKD"`, `"KRW"`, `"AUD"`, `"MXN"`, `"TRY"`, `"PKR"`, `"PLN"`, `"CHF"`, `"DKK"`, `"NOK"`, `"SEK"`, `"AED"`, `"BDT"`, `"USDT"`, `"POL"`, `"ETH"`, `"AVAX"` | yes |  |
+| `corridors[].to` | `"USDC"`, `"EURC"`, `"USD"`, `"EUR"`, `"GBP"`, `"CZK"`, `"VND"`, `"NGN"`, `"PHP"`, `"INR"`, `"THB"`, `"MYR"`, `"GHS"`, `"NPR"`, `"IDR"`, `"MAD"`, `"BRL"`, `"SGD"`, `"HKD"`, `"KRW"`, `"AUD"`, `"MXN"`, `"TRY"`, `"PKR"`, `"PLN"`, `"CHF"`, `"DKK"`, `"NOK"`, `"SEK"`, `"AED"`, `"BDT"`, `"USDT"`, `"POL"`, `"ETH"`, `"AVAX"` | yes |  |
 | `corridors[].destinationCountry` | object | yes |  |
 | `corridors[].destinationCountry.length` | number | yes |  |
 | `corridors[].destinationCountry.__brand` | `"CountryCode"` | yes |  |

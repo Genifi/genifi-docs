@@ -23,7 +23,14 @@ One of: `"wallet"`, `"mint_account"`, `"bank_account"`
 
 ## BeneficiaryField
 
-One of: `"name"`, `"account"`, `"country"`, `"bic"`, `"bankCode"`, `"bankName"`, `"city"`, `"addressLine"`, `"state"`, `"postalCode"`, `"phone"`
+One of: `"name"`, `"account"`, `"country"`, `"bic"`, `"bankCode"`, `"bankName"`, `"branchName"`, `"city"`, `"addressLine"`, `"state"`, `"postalCode"`, `"phone"`
+
+## BeneficiaryFieldError
+
+| Field | Type | Always present | Notes |
+|---|---|:---:|---|
+| `field` | string | yes |  |
+| `message` | string | yes |  |
 
 ## BeneficiaryView
 
@@ -342,6 +349,7 @@ One of: `"SETTLED"`, `"FAILED"`, `"IN_DOUBT"`, `"REFUNDED"`
 | `phone` | object | no |  |
 | `phone.callingCode` | string | yes |  |
 | `phone.number` | string | yes |  |
+| `branchName` | string | no |  |
 
 ## SandboxOffRampBeneficiary
 

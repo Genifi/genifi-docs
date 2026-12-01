@@ -55,6 +55,7 @@ Up to 1,000 payments to one corridor on one rail, funded from your home wallet i
 | `items[].beneficiary.bankCode` | string | no | 1–35 chars |  |
 | `items[].beneficiary.bic` | string | no | 8–11 chars |  |
 | `items[].beneficiary.bankName` | string | no | 1–200 chars |  |
+| `items[].beneficiary.branchName` | string | no | 1–100 chars |  |
 | `items[].beneficiary.country` | string | no | exactly 2 chars |  |
 | `items[].beneficiary.city` | string | no | 1–100 chars |  |
 | `items[].beneficiary.addressLine` | string | no | 1–280 chars |  |
