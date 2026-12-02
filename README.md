@@ -1,4 +1,4 @@
-# genifi-docs
+# jet-docs
 
 Public documentation for the JET cross-border payment rail — the API and the
 dashboard.
@@ -82,7 +82,7 @@ overwrites them. From a checkout of the backend next to this repo:
 
 ```bash
 cd ../backend
-pnpm api:reference            # regenerate into ../genifi-docs
+pnpm api:reference            # regenerate into ../jet-docs
 pnpm api:reference --check    # fail if anything is out of date
 ```
 
